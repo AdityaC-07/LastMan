@@ -64,7 +64,7 @@ flowchart LR
   S --> M[Mongoose models]
   M --> DB[(MongoDB)]
   FE <-->|Socket.IO, JWT-authenticated| SO[Socket.IO server]
-  SO -->|match:{matchId} rooms| FE
+  SO -->|Match rooms and updates| FE
   C -->|after successful service write| SO
 ```
 
@@ -83,9 +83,9 @@ sequenceDiagram
   R->>A: Verify JWT and match ID
   A-->>R: Authenticated user ID and valid ID
   R->>S: joinMatch(matchId, userId)
-  S->>DB: Read host/status/participants; reject host or duplicate
-  S->>DB: Conditional update if open and participant count < totalSlots
-  DB-->>S: Updated match or no matching capacity
+  S->>DB: Read match and reject host or duplicate
+  S->>DB: Conditional update when open and capacity remains
+  DB-->>S: Updated match or no capacity
   S->>DB: Read populated match state
   S-->>R: Successful updated match
   R->>IO: Emit participant:joined with database match
